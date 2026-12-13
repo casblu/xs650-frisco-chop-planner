@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XS650 Frisco Chop Planner (1979 Yamaha XS650)</title>
+<meta name="description" content="Interactive 3D build planner for a 1979 Yamaha XS650 Frisco chop: springer front end, 8 inch apes, low peanut tank, mid controls. Every part selectable, with sourced specs.">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="garage-open">
+<div id="app">
+  <canvas id="c"></canvas>
+  <header id="top">
+    <div class="brand"><span class="dot"></span><div><b>XS650 Frisco Chop Planner</b><small>1979 Yamaha XS650 · black Frisco chop · build planner</small></div></div>
+    <button id="noteBtn" class="chip" type="button">Assumed: 1979 XS650F (Standard) · tap to check</button>
+  </header>
+  <div id="stats" aria-live="polite"></div>
+
+  <aside id="assume" hidden>
+    <div class="infoHead"><div><small>Build assumptions</small><h2>What this planner assumes</h2></div><button id="assumeClose" class="icon" aria-label="Close">✕</button></div>
+    <ul>
+      <li><b>Bike:</b> 1979 Yamaha XS650, assumed the Standard <b>XS650F</b> (653 cc SOHC parallel twin, 5-speed, 2F0 frame, frame numbers from 2F0-020101). If yours is the XS650SF Special, the engine and frame are the same family but wheels, tank and seat differ. Tell me and I'll change it.</li>
+      <li><b>Preset build:</b> black Frisco chop with a low-mounted peanut tank on the backbone, stock-length springer, 8 in mini apes, high mid controls, 21 in front spool, stock 18 in rear, weld-on hardtail, solo seat, bobbed fender, drag pipes. The hardtail is a planner pick; swap to the stock swingarm in the garage.</li>
+      <li><b>Engine:</b> stock 2F0. OEM numbers come from the 1978 fiche; CMSNL shows the 1979 XS650F on the same diagrams.</li>
+      <li><b>Stats</b> (rake, trail, wheelbase, seat height, clearance) come from a geometry solver seeded with the service-manual values (27°, 115 mm trail, 1,435 mm wheelbase). They are estimates.</li>
+      <li>Shapes are drawn to published dimensions where available; everything else is marked <span class="badge est">estimate</span>.</li>
+    </ul>
+  </aside>
+
+  <aside id="garage">
+    <div class="infoHead"><div><small>Parts garage</small><h2>Swap parts</h2></div><div class="infoActions"><button id="presetBtn" class="pill small" type="button">Frisco preset</button><button id="garageClose" class="icon" aria-label="Close">✕</button></div></div>
+    <div id="garageBody"></div>
+  </aside>
+
+  <div id="isoBar" hidden><button id="backBtn" class="pill strong">← Show all</button><span id="isoName"></span></div>
+
+  <aside id="info" hidden>
+    <div class="infoHead">
+      <div><small id="infoSys"></small><h2 id="infoName"></h2></div>
+      <div class="infoActions"><button id="isoBtn" class="pill iso-btn" type="button">Isolate</button><button id="infoClose" class="icon" aria-label="Close">✕</button></div>
+    </div>
+    <p id="infoFn"></p>
+    <div id="infoSpecs"></div>
+  </aside>
+
+  <aside id="list" hidden>
+    <div class="infoHead"><h2>Parts</h2><button id="listClose" class="icon" aria-label="Close">✕</button></div>
+    <input id="search" type="search" placeholder="Search parts or part numbers…" autocomplete="off">
+    <div id="listBody"></div>
+  </aside>
+
+  <div id="refs" hidden><div class="sheet">
+    <div class="infoHead"><h2>References</h2><button id="refsClose" class="icon" aria-label="Close">✕</button></div>
+    <div id="refsBody"></div>
+  </div></div>
+
+  <footer id="dock">
+    <label class="slider"><span>Explode</span><input id="explode" type="range" min="0" max="1" step="0.001" value="0"></label>
+    <div class="btns">
+      <button id="garageBtn" class="pill">🔧 Garage</button>
+      <button id="partsBtn" class="pill">☰ Parts</button>
+      <button id="xrayBtn" class="pill">X-ray</button>
+      <button id="refsBtn" class="pill">References</button>
+      <button id="resetBtn" class="pill">Reset</button>
+    </div>
+  </footer>
+  <div id="hint">Drag to orbit · right-drag to pan · scroll or pinch to zoom · tap a part to select it</div>
+  <div id="loading">Loading the garage…</div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
