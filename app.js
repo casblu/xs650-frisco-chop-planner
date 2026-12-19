@@ -22,6 +22,11 @@ const camera = new THREE.PerspectiveCamera(36, 1, 1, 3000);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 30; controls.maxDistance = 300;
 controls.maxPolarAngle = 88 * DEG;
+controls.mouseButtons.MIDDLE = THREE.MOUSE.ROTATE;
+const preventMiddleAutoscroll = (e) => { if (e.button === 1) e.preventDefault(); };
+canvas.addEventListener('mousedown', preventMiddleAutoscroll);
+canvas.addEventListener('pointerdown', preventMiddleAutoscroll);
+canvas.addEventListener('auxclick', preventMiddleAutoscroll);
 const HERO = { pos: v3(150, 42, 52), tgt: v3(0, 33, 8) };
 
 // lights: fluorescent-style overhead
@@ -437,8 +442,8 @@ function applyVisual() {
 }
 function applyExplode() { for (const id in parts) { const p = parts[id]; p.obj.position.copy(p.base || v3()).addScaledVector(p.explode, explode); } }
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let downAt = null;
-canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
-canvas.addEventListener('pointerup', e => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return; const r = canvas.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera);
+canvas.addEventListener('pointerdown', e => { downAt = e.button === 0 ? [e.clientX, e.clientY] : null; });
+canvas.addEventListener('pointerup', e => { if (e.button !== 0 || !downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return; const r = canvas.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera);
   const hits = ray.intersectObjects(bike.children, true).filter(h => h.object.userData.partId && (!iso || h.object.userData.partId === sel || !sel) && h.object.material.opacity > 0.1);
   if (hits.length) select(hits[0].object.userData.partId); else if (!iso) { select(null); } });
 const $ = (id) => document.getElementById(id);
